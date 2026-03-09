@@ -64,6 +64,7 @@ func NewRoot(app *App) *cobra.Command {
 	cmd.AddCommand(NewUndoCommand(app))
 	cmd.AddCommand(NewShowCommand(app))
 	cmd.AddCommand(NewSearchCommand(app))
+	cmd.AddCommand(NewUpdateChecklistItemCommand(app))
 
 	cmd.SetHelpCommand(&cobra.Command{
 		Use:   "help [command]",
@@ -126,6 +127,8 @@ func NewRoot(app *App) *cobra.Command {
 				printHelp(app.Out, formatHelpText(searchHelp, isTTY(app.Out)))
 			case "update":
 				printHelp(app.Out, formatHelpText(updateHelp, isTTY(app.Out)))
+			case "update-checklist-item":
+				printHelp(app.Out, formatHelpText(updateChecklistItemHelp, isTTY(app.Out)))
 			case "delete":
 				printHelp(app.Out, formatHelpText(deleteHelp, isTTY(app.Out)))
 			case "undo":
@@ -206,6 +209,8 @@ func NewRoot(app *App) *cobra.Command {
 			printHelp(app.Out, formatHelpText(searchHelp, isTTY(app.Out)))
 		case "update":
 			printHelp(app.Out, formatHelpText(updateHelp, isTTY(app.Out)))
+		case "update-checklist-item":
+			printHelp(app.Out, formatHelpText(updateChecklistItemHelp, isTTY(app.Out)))
 		case "delete":
 			printHelp(app.Out, formatHelpText(deleteHelp, isTTY(app.Out)))
 		case "undo":

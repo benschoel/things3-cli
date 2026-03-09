@@ -2390,3 +2390,51 @@ EXAMPLES
 SEE ALSO
   Authorization: https://culturedcode.com/things/support/articles/2803573/#overview-authorization
 `
+
+const updateChecklistItemHelp = `Usage: things update-checklist-item [OPTIONS...]
+
+NAME
+  things update-checklist-item - complete, cancel, or reopen a checklist item
+
+SYNOPSIS
+  things update-checklist-item --id=ID (--completed | --canceled | --incomplete)
+
+DESCRIPTION
+  Updates the status of a single checklist item within a to-do. The item is
+  identified by its UUID, which can be found via the Things database or JSON
+  output of list commands.
+
+  All other checklist items on the to-do are preserved in their current state.
+
+AUTHORIZATION
+  Requires a Things URL scheme token. Run 'things auth' for setup, set
+  THINGS_AUTH_TOKEN, or pass --auth-token.
+
+OPTIONS
+  --id=ID
+    The UUID of the checklist item to update. Required.
+
+  --completed
+    Mark the checklist item as completed.
+
+  --canceled
+    Mark the checklist item as canceled.
+
+  --incomplete
+    Mark the checklist item as incomplete (reopens it).
+
+  --auth-token=TOKEN
+    The Things URL scheme authorization token. If not provided, uses
+    THINGS_AUTH_TOKEN.
+
+  --db=PATH
+    Path to the Things database. Overrides the THINGSDB environment variable.
+
+EXAMPLES
+  things update-checklist-item --id=6BpxUEHhTQV5xcrnPRzqnf --completed
+
+  things update-checklist-item --id=6BpxUEHhTQV5xcrnPRzqnf --incomplete
+
+SEE ALSO
+  Authorization: https://culturedcode.com/things/support/articles/2803573/#overview-authorization
+`
