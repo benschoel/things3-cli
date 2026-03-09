@@ -39,6 +39,9 @@ https://github.com/ossianhempel/things3-cli#readme
 *things delete-project*
   Delete an existing project.
 
+*things update-checklist-item*
+  Complete, cancel, or reopen a checklist item.
+
 *things show*
   Show an area, project, tag, or todo from the Things database.
 
@@ -1603,6 +1606,45 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## things update-checklist-item [OPTIONS...]
+
+Updates the status of a single checklist item within a to-do.
+
+The item is identified by its UUID, which can be retrieved via the Things
+database or JSON output of list commands. All other checklist items on the
+to-do are preserved in their current state and order.
+
+Requires a Things URL scheme token (`--auth-token` or `THINGS_AUTH_TOKEN`).
+
+**OPTIONS**
+
+*--id=ID*
+  The UUID of the checklist item to update. Required.
+
+*--completed*
+  Mark the checklist item as completed.
+
+*--canceled*
+  Mark the checklist item as canceled.
+
+*--incomplete*
+  Mark the checklist item as incomplete (reopens it).
+
+*--auth-token=TOKEN*
+  The Things URL scheme authorization token. If not provided, uses
+  THINGS_AUTH_TOKEN.
+
+*--db=PATH*
+  Path to the Things database. Overrides the THINGSDB environment variable.
+
+**EXAMPLES**
+
+    things update-checklist-item --id=6BpxUEHhTQV5xcrnPRzqnf --completed
+
+    things update-checklist-item --id=6BpxUEHhTQV5xcrnPRzqnf --incomplete
+
+    things update-checklist-item --id=6BpxUEHhTQV5xcrnPRzqnf --canceled
 
 ## SEE ALSO
 
